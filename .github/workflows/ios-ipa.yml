@@ -1,0 +1,38 @@
+name: Build Valune iOS IPA (Unsigned)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-ios-ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install & Build Web Assets
+        run: |
+          npm install
+          npm run build
+          npx cap init "Valune" "com.valune.music" --web-dir dist || true
+          npx cap add ios || true
+          npx cap sync ios
+
+      - name: Build Unsigned IPA via Xcode
+        run: |
+          cd ios/App
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -archivePath build/Valune.xcarchive archive
+          mkdir -p Payload
+          cp -r build/Valune.xcarchive/Products/Applications/App.app Payload/
+          zip -r ../../Valune-iOS-unsigned.ipa Payload
+
+      - name: Upload Valune-iOS.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Valune-iOS-IPA
+          path: Valune-iOS-unsigned.ipa

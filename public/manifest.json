@@ -1,0 +1,16 @@
+{
+  "name": "Valune",
+  "short_name": "Valune",
+  "description": "Online & Offline Music Player with Occasion Categories",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0912",
+  "theme_color": "#0b0912",
+  "icons": [
+    {
+      "src": "/oreao_dp.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
