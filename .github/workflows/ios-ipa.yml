@@ -13,7 +13,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Install & Build Web Assets
         run: |
@@ -26,7 +26,11 @@ jobs:
       - name: Build Unsigned IPA via Xcode
         run: |
           cd ios/App
-          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO -archivePath build/Valune.xcarchive archive
+          if [ -d "App.xcworkspace" ]; then
+            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -archivePath build/Valune.xcarchive archive
+          else
+            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -archivePath build/Valune.xcarchive archive
+          fi
           mkdir -p Payload
           cp -r build/Valune.xcarchive/Products/Applications/App.app Payload/
           zip -r ../../Valune-iOS-unsigned.ipa Payload
