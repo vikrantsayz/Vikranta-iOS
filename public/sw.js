@@ -1,4 +1,4 @@
-const CACHE_NAME = 'valune-ios-shell-v1';
+const CACHE_NAME = 'vikranta-ios-shell-v1';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(

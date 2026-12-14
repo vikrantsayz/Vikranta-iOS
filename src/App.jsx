@@ -224,11 +224,11 @@ export default function App() {
           <div className="flex items-center gap-2.5">
             <img
               src="/oreao_dp.jpg"
-              alt="Valune"
+              alt="Vikranta"
               className="h-9 w-9 rounded-full border border-[#a855f7]/60 object-cover"
             />
             <div>
-              <h1 className="text-lg font-bold tracking-tight text-white">Valune</h1>
+              <h1 className="text-lg font-bold tracking-tight text-white">Vikranta</h1>
               <p className="font-mono text-[10px] text-[#a7a3b8]">ONLINE + OFFLINE MUSIC</p>
             </div>
           </div>

@@ -1,4 +1,4 @@
-name: Build Valune iOS IPA (Unsigned)
+name: Build Vikranta iOS IPA (Unsigned)
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
         run: |
           npm install
           npm run build
-          npx cap init "Valune" "com.valune.music" --web-dir dist || true
+          npx cap init "Vikranta" "com.vikranta.music" --web-dir dist || true
           npx cap add ios || true
           npx cap sync ios
 
@@ -27,16 +27,16 @@ jobs:
         run: |
           cd ios/App
           if [ -d "App.xcworkspace" ]; then
-            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -archivePath build/Valune.xcarchive archive
+            xcodebuild -workspace App.xcworkspace -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -archivePath build/Vikranta.xcarchive archive
           else
-            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -archivePath build/Valune.xcarchive archive
+            xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" -archivePath build/Vikranta.xcarchive archive
           fi
           mkdir -p Payload
-          cp -r build/Valune.xcarchive/Products/Applications/App.app Payload/
-          zip -r ../../Valune-iOS-unsigned.ipa Payload
+          cp -r build/Vikranta.xcarchive/Products/Applications/App.app Payload/
+          zip -r ../../Vikranta-iOS-unsigned.ipa Payload
 
-      - name: Upload Valune-iOS.ipa Artifact
+      - name: Upload Vikranta-iOS.ipa Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Valune-iOS-IPA
-          path: Valune-iOS-unsigned.ipa
+          name: Vikranta-iOS-IPA
+          path: Vikranta-iOS-unsigned.ipa

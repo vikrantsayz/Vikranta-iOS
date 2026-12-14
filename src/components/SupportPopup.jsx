@@ -18,7 +18,7 @@ export default function SupportPopup({ open, onClose }) {
 
         <div className="relative z-10 flex flex-col items-center">
           <span className="rounded-full border border-[#34d399]/35 bg-[#059669]/15 px-3 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-[#34d399]">
-            SUPPORT VALUNE
+            SUPPORT VIKRANTA
           </span>
 
           {/* Circular DP + Saturn Orbital Ring */}
@@ -56,7 +56,7 @@ export default function SupportPopup({ open, onClose }) {
             <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#9333ea]/80" />
           </div>
 
-          <p className="text-[15px] font-medium text-[#f3f4f6]">Thanks for using Valune!</p>
+          <p className="text-[15px] font-medium text-[#f3f4f6]">Thanks for using Vikranta!</p>
           <p className="mt-1 text-xs text-[#a7a3b8]">
             Follow on <span className="font-semibold text-[#c084fc]">Instagram</span> for new
             releases &amp; updates.
@@ -97,7 +97,7 @@ export default function SupportPopup({ open, onClose }) {
               onClick={onClose}
               className="w-full pt-2 text-xs font-medium text-[#9ca3af] hover:text-white"
             >
-              Continue to Valune →
+              Continue to Vikranta →
             </button>
           </div>
         </div>
